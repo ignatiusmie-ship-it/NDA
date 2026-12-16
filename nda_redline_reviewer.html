@@ -2,205 +2,338 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Redline Docket — NDA Review Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NDA Review Assistant</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%224.5%22%20fill%3D%22%230f1b2e%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M10.97705078125%2018.70962890625Q10.97705078125%2020.183291015625002%209.9652099609375%2020.9628369140625Q8.953369140625%2021.7423828125%206.99560546875%2021.7423828125Q5.209228515625%2021.7423828125%204.194091796875%2021.0589453125Q3.178955078125%2020.3755078125%202.888916015625%2018.987275390625L4.767578125%2018.65267578125Q4.958740234375%2019.45001953125%205.512451171875%2019.8095361328125Q6.066162109375%2020.169052734375%207.04833984375%2020.169052734375Q9.085205078125%2020.169052734375%209.085205078125%2018.830654296875Q9.085205078125%2018.403505859375002%208.8511962890625%2018.125859375Q8.6171875%2017.848212890625%208.1920166015625%2017.663115234375Q7.766845703125%2017.478017578125%206.560546875%2017.214609375000002Q5.51904296875%2016.951201171875%205.1103515625%2016.791020507812497Q4.70166015625%2016.63083984375%204.3720703125%2016.413706054687502Q4.04248046875%2016.196572265625%203.811767578125%2015.89044921875Q3.5810546875%2015.584326171875%203.4525146484375%2015.171416015625Q3.323974609375%2014.758505859375001%203.323974609375%2014.224570312500001Q3.323974609375%2012.864814453125%204.2698974609375%2012.1422216796875Q5.2158203125%2011.41962890625%207.02197265625%2011.41962890625Q8.7490234375%2011.41962890625%209.6158447265625%2012.0033984375Q10.482666015625%2012.58716796875%2010.733154296875%2013.932685546875L8.847900390625%2014.210332031250001Q8.702880859375%2013.562490234375%208.2579345703125%2013.235009765625Q7.81298828125%2012.907529296875%206.982421875%2012.907529296875Q5.2158203125%2012.907529296875%205.2158203125%2014.103544921875Q5.2158203125%2014.49509765625%205.4036865234375%2014.744267578125001Q5.591552734375%2014.9934375%205.960693359375%2015.167856445312502Q6.329833984375%2015.342275390625002%207.45703125%2015.605683593750001Q8.795166015625%2015.911806640625%209.3719482421875%2016.1716552734375Q9.94873046875%2016.43150390625%2010.284912109375%2016.776782226562503Q10.62109375%2017.122060546875%2010.799072265625%2017.602602539062502Q10.97705078125%2018.08314453125%2010.97705078125%2018.70962890625Z%20M12.09765625%2018.859130859375Q12.09765625%2017.898046875000002%2012.631591796875%2017.1469775390625Q13.16552734375%2016.395908203125%2014.32568359375%2015.812138671875001Q13.837890625%2014.744267578125001%2013.837890625%2013.825898437500001Q13.837890625%2012.7153125%2014.48388671875%2012.113745117187499Q15.1298828125%2011.512177734375%2016.322998046875%2011.512177734375Q17.430419921875%2011.512177734375%2018.0731201171875%2012.081708984375Q18.7158203125%2012.651240234375%2018.7158203125%2013.6265625Q18.7158203125%2014.174736328125%2018.458740234375%2014.616123046875Q18.20166015625%2015.057509765625%2017.7303466796875%2015.43482421875Q17.259033203125%2015.812138671875001%2016.1318359375%2016.381669921875Q16.784423828125%2017.62751953125%2017.740234375%2018.773701171875Q18.42578125%2017.648876953125%2018.78173828125%2016.189453125L20.159423828125%2016.687792968750003Q19.711181640625%2018.346552734375003%2018.88720703125%2019.677832031250002Q19.4541015625%2020.197529296875%2020.060546875%2020.197529296875Q20.489013671875%2020.197529296875%2020.831787109375%2020.083623046875V21.52880859375Q20.46923828125%2021.6854296875%2019.96826171875%2021.6854296875Q19.4013671875%2021.6854296875%2018.8311767578125%2021.464736328125Q18.260986328125%2021.24404296875%2017.79296875%2020.824013671875Q16.67236328125%2021.7423828125%2015.294677734375%2021.7423828125Q13.77197265625%2021.7423828125%2012.934814453125%2020.984194335937502Q12.09765625%2020.226005859375%2012.09765625%2018.859130859375ZM17.2392578125%2013.64080078125Q17.2392578125%2013.235009765625%2016.98876953125%2012.978720703125Q16.73828125%2012.722431640625%2016.309814453125%2012.722431640625Q15.80224609375%2012.722431640625%2015.5352783203125%2013.028554687500002Q15.268310546875%2013.334677734375001%2015.268310546875%2013.84013671875Q15.268310546875%2014.459501953125%2015.624267578125%2015.214130859375Q16.31640625%2014.893769531250001%2016.6163330078125%2014.673076171875001Q16.916259765625%2014.452382812500002%2017.0777587890625%2014.203212890625Q17.2392578125%2013.95404296875%2017.2392578125%2013.64080078125ZM16.69873046875%2019.84869140625Q15.6044921875%2018.531650390625%2014.90576171875%2017.164775390625Q13.77197265625%2017.74142578125%2013.77197265625%2018.830654296875Q13.77197265625%2019.535449218750003%2014.200439453125%2019.962597656250004Q14.62890625%2020.389746093750002%2015.3671875%2020.389746093750002Q15.795654296875%2020.389746093750002%2016.1417236328125%2020.21888671875Q16.48779296875%2020.04802734375%2016.69873046875%2019.84869140625Z%20M22.15673828125%2021.6V11.569130859375H24.101318359375V19.976835937500002H29.084716796875V21.6Z%22%2F%3E%3Crect%20x%3D%222.6%22%20y%3D%2224.3%22%20width%3D%2226.8%22%20height%3D%222.7%22%20fill%3D%22%23eb2730%22%2F%3E%3C%2Fsvg%3E">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&family=Lato:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#14213D; --ink-soft:#51617F; --paper:#FAFAF7; --paper-dim:#F1EEE6; --line:#E3DECE;
-    --brass:#93712F; --brass-soft:#F4EEDD; --flag:#A63D40; --flag-bg:#F8EBEA; --ok:#3E7A56; --ok-bg:#EAF2ED;
-    --review:#8A7A3C; --review-bg:#F5F0DF;
-    --shadow-sm:0 1px 2px rgba(20,33,61,.06), 0 1px 1px rgba(20,33,61,.04);
-    --shadow-md:0 6px 16px rgba(20,33,61,.10), 0 2px 4px rgba(20,33,61,.06);
-    --shadow-lg:0 16px 40px rgba(20,33,61,.16), 0 4px 10px rgba(20,33,61,.08);
+    /* Core brand — taken from the S&L app icon */
+    --navy:#0F1B2E; --navy-soft:#1B2A44; --red:#EB2730;
+    /* Text + surfaces */
+    --ink:#101828; --ink-soft:#667085; --ink-faint:#98A2B3;
+    --surface:#FFFFFF; --paper:#F7F8FA; --paper-dim:#F2F4F7;
+    --line:#E4E7EC; --line-strong:#D0D5DD;
+    /* Status */
+    --flag:#C01B26; --flag-bg:#FEF3F2; --flag-line:#FDA29B;
+    --ok:#15803D;   --ok-bg:#F0FDF4;   --ok-line:#86EFAC;
+    --review:#B45309; --review-bg:#FFFAEB; --review-line:#FEC84B;
+    --brass:#8A6D2F; --brass-soft:#FAF6EC;
+    --blue:#1D4ED8;
+    --shadow-sm:0 1px 2px rgba(16,24,40,.05);
+    --shadow-md:0 4px 10px rgba(16,24,40,.07), 0 1px 3px rgba(16,24,40,.05);
+    --shadow-lg:0 12px 28px rgba(16,24,40,.10), 0 2px 6px rgba(16,24,40,.05);
   }
   *{box-sizing:border-box;}
-  body{margin:0; background:var(--paper); color:var(--ink); font-family:'Lato', sans-serif; -webkit-font-smoothing:antialiased;}
+  html,body{height:100%;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size:14px; -webkit-font-smoothing:antialiased;
+  }
   button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible{
-    outline:2px solid var(--brass); outline-offset:2px;
+    outline:2px solid var(--blue); outline-offset:2px;
   }
-  @media (prefers-reduced-motion: reduce){
-    *{transition-duration:0.001ms !important;}
+  @media (prefers-reduced-motion: reduce){ *{transition-duration:0.001ms !important;} }
+
+  /* ---------- App bar ---------- */
+  .appbar{background:var(--navy); color:#fff; position:sticky; top:0; z-index:40;}
+  .appbar-inner{
+    max-width:1320px; margin:0 auto; padding:0 24px; height:64px;
+    display:flex; align-items:center; gap:14px;
   }
-  .wrap{max-width:1280px; margin:0 auto; padding:32px 24px 80px;}
-  .top-row{display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start;}
+  .applogo{width:34px; height:34px; border-radius:7px; overflow:hidden; display:block; flex-shrink:0;}
+  .applogo svg{display:block; width:100%; height:100%;}
+  .appname{font-size:17px; font-weight:600; letter-spacing:-.2px; color:#fff;}
+  .appbar-spacer{flex:1;}
+  .appchip{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:12.5px; font-weight:500; color:#C3CBD9;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+    border-radius:8px; padding:7px 12px;
+  }
+  .appchip .pulse{width:7px; height:7px; border-radius:50%; background:#34D399; flex-shrink:0;}
+  @media (max-width:640px){ .appchip span.chiptext{display:none;} }
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:1320px; margin:0 auto; padding:28px 24px 80px;}
+  .top-row{display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start;}
   .top-col{display:flex; flex-direction:column;}
-  @media (max-width:860px){ .top-row{grid-template-columns:1fr;} }
-  header.top{display:flex; align-items:center; padding-bottom:20px; margin-bottom:28px; border-bottom:1px solid var(--line); position:relative;}
-  header.top::after{content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:linear-gradient(90deg, var(--ink) 0%, var(--brass) 45%, transparent 100%);}
-  header.top h1{font-family:'Raleway', sans-serif; font-weight:700; font-size:26px; margin:0; letter-spacing:.2px; color:var(--ink);}
+  @media (max-width:980px){ .top-row{grid-template-columns:1fr;} }
   section.panel{display:none;}
   section.panel.active{display:block;}
-  h2.section-title{font-family:'Lato', sans-serif; font-size:19px; font-weight:600; margin:28px 0 10px; display:flex; align-items:center; gap:10px;}
-  h2.section-title .num{
-    font-family:'Lato', sans-serif; font-weight:700; font-size:13px; color:var(--paper);
-    background:var(--brass); border:1.5px solid var(--brass); border-radius:50%;
-    width:27px; height:27px; line-height:1; display:inline-flex; align-items:center; justify-content:center;
-    box-shadow:0 2px 5px rgba(147,113,47,.35); flex-shrink:0;
+
+  /* ---------- Panels ---------- */
+  .upload-highlight, .output-highlight{
+    background:var(--surface); border:1px solid var(--line); border-radius:10px;
+    box-shadow:var(--shadow-sm); display:flex; flex-direction:column; overflow:hidden;
   }
-  p.help{color:var(--ink-soft); font-size:13.5px; line-height:1.6; margin:0 0 14px;}
-  textarea{width:100%; font-family:'Lato', sans-serif; font-size:12.5px; line-height:1.6; border:1px solid var(--line); background:#fff; border-radius:3px; padding:12px; resize:vertical;}
-  .table-scroll{overflow-x:auto; border:1px solid var(--line); border-radius:4px;}
-  table.playbook{width:100%; border-collapse:collapse; font-size:12.5px; min-width:1150px;}
-  table.playbook th{text-align:left; font-family:'Lato', sans-serif; font-size:10px; text-transform:uppercase; letter-spacing:.5px; color:var(--ink-soft); border-bottom:1px solid var(--ink); padding:6px 8px; background:var(--paper-dim); position:sticky; top:0;}
-  table.playbook td{border-bottom:1px solid var(--line); padding:6px 8px; vertical-align:top;}
-  table.playbook input, table.playbook select, table.playbook textarea{width:100%; font-family:'Lato', sans-serif; font-size:12px; border:1px solid var(--line); border-radius:2px; padding:4px 6px; background:#fff;}
-  table.playbook input.clauseid{font-family:'Lato', sans-serif; text-align:center; font-weight:600;}
-  table.playbook textarea{height:48px; resize:vertical;}
+  .panel-head{
+    display:flex; align-items:center; gap:10px; margin:0;
+    padding:14px 20px; border-bottom:1px solid var(--line); background:var(--surface);
+    font-size:15px; font-weight:600; letter-spacing:-.1px; color:var(--ink);
+  }
+  .output-highlight .panel-head{
+    background:var(--navy); color:#fff; border-bottom:3px solid var(--red);
+  }
+  .panel-head .num{
+    font-weight:700; font-size:12px; color:#fff; background:var(--navy);
+    border-radius:50%; width:24px; height:24px; line-height:1; flex-shrink:0;
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  .output-highlight .panel-head .num{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.3);}
+  .panel-body{padding:18px 20px 20px;}
+
+  /* ---------- Section headings outside panels ---------- */
+  h2.section-title{
+    font-size:15px; font-weight:600; letter-spacing:-.1px; color:var(--ink);
+    margin:30px 0 4px; display:flex; align-items:center; gap:10px;
+  }
+  h2.section-title .num{
+    font-weight:700; font-size:12px; color:#fff; background:var(--navy);
+    border-radius:50%; width:24px; height:24px; line-height:1; flex-shrink:0;
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  p.help{color:var(--ink-soft); font-size:13px; line-height:1.6; margin:0 0 14px;}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    font-family:inherit; font-size:13px; font-weight:500; letter-spacing:0;
+    background:var(--navy); color:#fff; border:1px solid var(--navy);
+    padding:9px 16px; border-radius:8px; cursor:pointer;
+    box-shadow:var(--shadow-sm); transition:background .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .btn:hover{background:var(--navy-soft); box-shadow:var(--shadow-md);}
+  .btn:disabled{opacity:.45; cursor:not-allowed; box-shadow:none;}
+  .btn.ghost{background:var(--surface); color:var(--ink); border:1px solid var(--line-strong);}
+  .btn.ghost:hover{background:var(--paper-dim); border-color:var(--ink-faint);}
+  .btn.small{padding:6px 12px; font-size:12px;}
+  .btn-row{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; align-items:center;}
+  .saved-note{font-size:12px; color:var(--ok); margin-left:4px; opacity:0; transition:opacity .3s;}
+  .saved-note.show{opacity:1;}
   .row-actions{text-align:center;}
   .row-actions button{background:none; border:none; color:var(--flag); cursor:pointer; font-size:16px; line-height:1;}
-  .btn{font-family:'Lato', sans-serif; font-size:12px; letter-spacing:.5px; text-transform:uppercase; background:var(--ink); color:var(--paper); border:1px solid var(--ink); padding:10px 20px; border-radius:5px; cursor:pointer; box-shadow:var(--shadow-sm); transition:box-shadow .15s ease, transform .15s ease, background .15s ease;}
-  .btn:hover{box-shadow:var(--shadow-md); transform:translateY(-1px);}
-  .btn:active{transform:translateY(0); box-shadow:var(--shadow-sm);}
-  .btn:disabled{opacity:.45; cursor:not-allowed; box-shadow:none; transform:none;}
-  .btn.ghost{background:#fff; color:var(--ink); border:1px solid var(--line);}
-  .btn.ghost:hover{border-color:var(--ink);}
-  .btn.small{padding:6px 12px; font-size:11px;}
-  .btn-row{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; align-items:center;}
-  .saved-note{font-size:12px; color:var(--ok); font-family:'Lato', sans-serif; margin-left:4px; opacity:0; transition:opacity .3s;}
-  .saved-note.show{opacity:1;}
-  .dropzone{border:1.5px dashed var(--line); border-radius:8px; padding:34px 24px; text-align:center; background:#fff; color:var(--ink-soft); font-size:13.5px; cursor:pointer; transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;}
-  .dropzone:hover{border-color:var(--brass); box-shadow:var(--shadow-sm);}
-  .dropzone.drag{border-color:var(--brass); background:var(--brass-soft); box-shadow:var(--shadow-md);}
-  .upload-icon{color:var(--ink-soft); margin-bottom:10px;}
+
+  /* ---------- Dropzone ---------- */
+  .dropzone{
+    border:1.5px dashed var(--line-strong); border-radius:10px; padding:30px 22px;
+    text-align:center; background:var(--paper); color:var(--ink-soft); font-size:13px;
+    cursor:pointer; transition:border-color .15s ease, background .15s ease;
+  }
+  .dropzone:hover{border-color:var(--blue); background:#F5F8FF;}
+  .dropzone.drag{border-color:var(--blue); background:#EFF4FF;}
+  .dropzone strong{color:var(--ink); font-weight:600;}
+  .upload-icon{color:var(--ink-faint); margin-bottom:10px;}
   input[type=file]{display:none;}
-  .filename{font-family:'Lato', sans-serif; font-size:12.5px; margin-top:10px; color:var(--ink-soft);}
-  .baseline-picker{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:14px; font-size:13px; color:var(--ink-soft);}
+  .filename{font-size:12.5px; margin-top:10px; color:var(--ink); font-weight:500;}
+  .baseline-picker{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:16px; font-size:13px; color:var(--ink-soft);}
   .baseline-label{font-weight:600; color:var(--ink);}
-  .baseline-picker label{display:inline-flex; align-items:center; gap:5px; cursor:pointer;}
-  .yearbanner{border-radius:8px; padding:12px 16px; margin-bottom:18px; font-size:13.5px; line-height:1.6; border:1.5px solid; box-shadow:var(--shadow-sm);}
-  .yearbanner.warn{border-color:var(--flag); background:var(--flag-bg); color:#5c2224;}
-  .yearbanner.ok{border-color:var(--ok); background:var(--ok-bg); color:#274430;}
-  .card{background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px 20px; margin-bottom:14px; position:relative; box-shadow:var(--shadow-sm); transition:box-shadow .15s ease;}
-  .card:hover{box-shadow:var(--shadow-md);}
-  .card .clausehead{display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;}
-  .clause-label{font-family:'Lato', sans-serif; font-size:13px; font-weight:600; color:var(--ink);}
-  .card select{font-family:'Lato', sans-serif; font-size:12px; border:1px solid var(--line); border-radius:2px; padding:3px 6px;}
-  .stamp{font-family:'Lato', sans-serif; font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase; font-weight:600; border:2px solid; border-radius:20px; padding:3px 11px; transform:rotate(-3deg); display:inline-block; box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);}
-  .stamp.flag{color:var(--flag); border-color:var(--flag); background:var(--flag-bg);}
-  .stamp.ok{color:var(--ok); border-color:var(--ok); background:var(--ok-bg);}
-  .stamp.review{color:var(--review); border-color:var(--review); background:var(--review-bg);}
-  .diff{font-family:'Lato', sans-serif; font-size:11.5px; line-height:1.7; background:var(--paper-dim); border-radius:6px; padding:10px 12px; margin-top:8px;}
-  .ctx-expand{font-family:'Lato',sans-serif; font-size:11.5px; background:var(--brass-soft); color:var(--brass); border:1px solid var(--brass); border-radius:4px; padding:0 5px; margin:0 4px; cursor:pointer; line-height:1.4;}
-  .ctx-expand:hover{background:var(--brass); color:#fff;}
-  .diff del{color:var(--flag); text-decoration:line-through; background:none;}
-  .diff ins{color:var(--ok); text-decoration:none; background:none;}
-  .reviewer-comment{font-family:'Lato', sans-serif; font-size:12.5px; line-height:1.6; background:var(--brass-soft); border-left:3px solid var(--brass); border-radius:0 6px 6px 0; padding:9px 12px; margin-top:8px;}
-  .reviewer-comment b{color:var(--brass); font-weight:600;}
-  .comment-out{font-family:'Lato', sans-serif; font-size:13.5px; margin-top:8px; padding-top:8px; border-top:1px dashed var(--line);}
-  .comment-out b{font-family:'Lato', sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:var(--brass); display:block; margin-bottom:3px;}
-  #finalOutput{font-family:'Lato', sans-serif; font-size:13.5px; line-height:1.35; background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px 46px 16px 18px; white-space:pre-wrap; box-shadow:var(--shadow-sm); color:var(--ink); min-height:52px;}
-  .output-highlight{
-    background:linear-gradient(155deg, var(--ink) 0%, #1D2E52 100%);
-    border-radius:12px; padding:24px 26px 26px; box-shadow:var(--shadow-lg);
-    border:1px solid #0D1730; display:flex; flex-direction:column;
+  .baseline-picker label{display:inline-flex; align-items:center; gap:6px; cursor:pointer;}
+  .baseline-picker input[type=radio]{accent-color:var(--navy);}
+
+  /* ---------- Banners ---------- */
+  .yearbanner{
+    border-radius:8px; padding:11px 14px; margin-top:16px; font-size:13px; line-height:1.6;
+    border:1px solid; border-left-width:3px;
   }
-  .output-highlight .section-title{color:#fff;}
-  .output-highlight .section-title .num{box-shadow:0 2px 6px rgba(0,0,0,.35);}
-  .output-highlight p.help{color:#C7CEE0;}
-  .output-highlight .legend{color:#B7C0D6;}
-  .upload-highlight{
-    background:var(--paper-dim); border:1.5px solid var(--brass); border-radius:12px;
-    padding:24px 26px 26px; box-shadow:var(--shadow-lg); display:flex; flex-direction:column;
-  }
+  .yearbanner.warn{border-color:var(--flag-line); border-left-color:var(--red); background:var(--flag-bg); color:#7A1118;}
+  .yearbanner.ok{border-color:var(--ok-line); border-left-color:var(--ok); background:var(--ok-bg); color:#14532D;}
+
+  /* ---------- Output ---------- */
+  .legend{display:flex; gap:16px; font-size:12px; color:var(--ink-soft); margin-top:2px; margin-bottom:0; flex-wrap:wrap;}
+  .legend span{display:inline-flex; align-items:center; gap:6px;}
+  .legend .dot{width:8px; height:8px; border-radius:50%; display:inline-block; flex-shrink:0;}
+  .output-highlight .legend{color:var(--ink-soft);}
   .output-panel{position:relative; margin-top:14px;}
+  #finalOutput{
+    font-family:inherit; font-size:13px; line-height:1.45; background:var(--paper);
+    border:1px solid var(--line); border-radius:8px; padding:14px 46px 14px 16px;
+    white-space:pre-wrap; color:var(--ink); min-height:56px;
+  }
   .copy-icon-btn{
-    position:absolute; top:10px; right:10px; z-index:1;
-    background:#fff; border:1px solid var(--line); border-radius:5px; padding:6px;
+    position:absolute; top:9px; right:9px; z-index:1;
+    background:var(--surface); border:1px solid var(--line-strong); border-radius:7px; padding:6px;
     color:var(--ink-soft); cursor:pointer; display:flex; align-items:center; justify-content:center;
-    box-shadow:var(--shadow-sm); transition:box-shadow .15s ease, color .15s ease, border-color .15s ease;
+    box-shadow:var(--shadow-sm); transition:color .15s ease, border-color .15s ease, background .15s ease;
   }
-  .copy-icon-btn:hover{border-color:var(--ink); color:var(--ink); box-shadow:var(--shadow-md);}
-  .copy-icon-btn.copied{color:var(--ok); border-color:var(--ok);}
-  .empty{color:var(--ink-soft); font-size:13.5px; padding:24px 0; text-align:center; border:1px dashed var(--line); border-radius:8px;}
-  .warn{font-size:12.5px; color:var(--flag); margin-top:6px;}
-  .legend{display:flex; gap:16px; font-size:11.5px; color:var(--ink-soft); margin-top:10px; flex-wrap:wrap;}
-  .clause-subtabs{display:flex; gap:6px; margin:10px 0 16px; flex-wrap:wrap;}
+  .copy-icon-btn:hover{border-color:var(--navy); color:var(--navy); background:var(--paper-dim);}
+  .copy-icon-btn.copied{color:var(--ok); border-color:var(--ok-line); background:var(--ok-bg);}
+
+  /* ---------- Clause filter tabs (app-style, with counts) ---------- */
+  .clause-subtabs{
+    display:flex; gap:26px; margin:14px 0 0; flex-wrap:wrap;
+    border-bottom:1px solid var(--line);
+  }
   .clause-subtabs button{
-    font-family:'Lato', sans-serif; font-size:11.5px; letter-spacing:.3px;
-    background:#fff; border:1.5px solid var(--line); color:var(--ink-soft);
-    padding:7px 15px; border-radius:20px; cursor:pointer; display:inline-flex; align-items:center; gap:6px;
-    box-shadow:var(--shadow-sm); transition:box-shadow .15s ease, transform .15s ease;
+    font-family:inherit; font-size:13.5px; font-weight:500; color:var(--ink-soft);
+    background:none; border:none; border-bottom:2px solid transparent;
+    padding:0 2px 11px; margin-bottom:-1px; cursor:pointer;
+    display:inline-flex; align-items:center; gap:7px; transition:color .15s ease, border-color .15s ease;
   }
-  .clause-subtabs button:hover{box-shadow:var(--shadow-md); transform:translateY(-1px);}
-  .clause-subtabs button .count{
-    font-weight:600; background:var(--paper-dim); border-radius:10px; padding:1px 7px; font-size:10.5px;
+  .clause-subtabs button:hover{color:var(--ink);}
+  .clause-subtabs button .count{font-weight:400; color:var(--ink-faint); font-size:13px;}
+  .clause-subtabs button.active{color:var(--ink); font-weight:600; border-bottom-color:var(--navy);}
+  .clause-subtabs button.active .count{color:var(--ink-soft);}
+  .clause-subtabs button[data-filter="flag"].active{border-bottom-color:var(--red); color:var(--flag);}
+  .clause-subtabs button[data-filter="flag"].active .count{color:var(--flag);}
+  .clause-subtabs button[data-filter="ok"].active{border-bottom-color:var(--ok); color:var(--ok);}
+  .clause-subtabs button[data-filter="ok"].active .count{color:var(--ok);}
+  .clause-subtabs button[data-filter="review"].active{border-bottom-color:var(--review); color:var(--review);}
+  .clause-subtabs button[data-filter="review"].active .count{color:var(--review);}
+  #results{margin-top:18px;}
+
+  /* ---------- Result cards ---------- */
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:10px;
+    padding:16px 18px; margin-bottom:12px; position:relative;
+    box-shadow:var(--shadow-sm); transition:box-shadow .15s ease, border-color .15s ease;
   }
-  .clause-subtabs button.active{color:#fff;}
-  .clause-subtabs button.active .count{background:rgba(255,255,255,.25); color:#fff;}
-  .clause-subtabs button[data-filter="all"].active{background:var(--ink); border-color:var(--ink); color:#fff;}
-  .clause-subtabs button[data-filter="flag"]{border-color:var(--flag); color:var(--flag);}
-  .clause-subtabs button[data-filter="flag"].active{background:var(--flag); color:#fff;}
-  .clause-subtabs button[data-filter="ok"]{border-color:var(--ok); color:var(--ok);}
-  .clause-subtabs button[data-filter="ok"].active{background:var(--ok); color:#fff;}
-  .clause-subtabs button[data-filter="review"]{border-color:var(--review); color:var(--review);}
-  .clause-subtabs button[data-filter="review"].active{background:var(--review); color:#fff;}
-  .legend span{display:inline-flex; align-items:center; gap:5px;}
-  .legend .dot{width:9px; height:9px; border-radius:50%; display:inline-block;}
-  .method-note{font-family:'Lato', sans-serif; font-size:10.5px; color:var(--ink-soft); margin-top:4px;}
+  .card:hover{box-shadow:var(--shadow-md); border-color:var(--line-strong);}
+  .card .clausehead{display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;}
+  .clause-label{font-size:13.5px; font-weight:600; color:var(--ink); letter-spacing:-.1px;}
+  .card select{
+    font-family:inherit; font-size:12.5px; color:var(--ink); background:var(--surface);
+    border:1px solid var(--line-strong); border-radius:7px; padding:5px 8px; cursor:pointer;
+  }
+  /* Status badge — matches the buyer-type badge style in the app */
+  .stamp{
+    font-size:11px; font-weight:600; letter-spacing:.2px; text-transform:none;
+    border:1px solid; border-radius:6px; padding:3px 9px; display:inline-flex; align-items:center; gap:6px;
+    transform:none; box-shadow:none;
+  }
+  .stamp::before{content:''; width:6px; height:6px; border-radius:50%; background:currentColor; flex-shrink:0;}
+  .stamp.flag{color:var(--flag); border-color:var(--flag-line); background:var(--flag-bg);}
+  .stamp.ok{color:var(--ok); border-color:var(--ok-line); background:var(--ok-bg);}
+  .stamp.review{color:var(--review); border-color:var(--review-line); background:var(--review-bg);}
+
+  .diff{
+    font-size:12.5px; line-height:1.7; background:var(--paper); border:1px solid var(--line);
+    border-radius:8px; padding:11px 13px; margin-top:8px;
+  }
+  .diff del{color:var(--flag); text-decoration:line-through; background:#FEE4E2; border-radius:2px; padding:0 1px;}
+  .diff ins{color:var(--ok); text-decoration:none; background:#DCFCE7; border-radius:2px; padding:0 1px;}
+  .ctx-expand{
+    font-family:inherit; font-size:11.5px; background:var(--surface); color:var(--ink-soft);
+    border:1px solid var(--line-strong); border-radius:5px; padding:0 6px; margin:0 4px;
+    cursor:pointer; line-height:1.5;
+  }
+  .ctx-expand:hover{background:var(--navy); color:#fff; border-color:var(--navy);}
+  .reviewer-comment{
+    font-size:12.5px; line-height:1.6; background:var(--brass-soft);
+    border:1px solid #EFE4CB; border-left:3px solid var(--brass);
+    border-radius:0 8px 8px 0; padding:10px 13px; margin-top:8px;
+  }
+  .reviewer-comment b{color:var(--brass); font-weight:600;}
+  .comment-out{font-size:13px; line-height:1.55; margin-top:12px; padding-top:11px; border-top:1px solid var(--line);}
+  .comment-out b{
+    font-size:10.5px; text-transform:uppercase; letter-spacing:.6px; color:var(--ink-faint);
+    font-weight:600; display:block; margin-bottom:4px;
+  }
+  .empty{
+    color:var(--ink-soft); font-size:13px; padding:40px 0; text-align:center;
+    border:1px dashed var(--line-strong); border-radius:10px; background:var(--surface);
+  }
+  .warn{font-size:12.5px; color:var(--flag); margin-top:8px;}
+  .method-note{font-size:11px; color:var(--ink-faint); margin-top:10px;}
+  .card .clausehead .method-note{margin-top:0; margin-left:auto;}
+  .card .clausehead strong{font-size:13.5px; font-weight:600; color:var(--ink-soft);}
+
+  /* ---------- Playbook table (kept for compatibility) ---------- */
+  .table-scroll{overflow-x:auto; border:1px solid var(--line); border-radius:10px;}
+  table.playbook{width:100%; border-collapse:collapse; font-size:12.5px; min-width:1150px;}
+  table.playbook th{
+    text-align:left; font-size:11px; font-weight:600; text-transform:none; letter-spacing:0;
+    color:var(--ink-soft); border-bottom:1px solid var(--line); padding:10px 12px;
+    background:var(--paper); position:sticky; top:0;
+  }
+  table.playbook td{border-bottom:1px solid var(--line); padding:9px 12px; vertical-align:top;}
+  table.playbook tr:hover td{background:var(--paper);}
+  table.playbook input, table.playbook select, table.playbook textarea{
+    width:100%; font-family:inherit; font-size:12.5px; border:1px solid var(--line-strong);
+    border-radius:6px; padding:6px 8px; background:var(--surface);
+  }
+  table.playbook input.clauseid{text-align:center; font-weight:600;}
+  table.playbook textarea{height:48px; resize:vertical;}
+  textarea{
+    width:100%; font-family:inherit; font-size:13px; line-height:1.6;
+    border:1px solid var(--line-strong); background:var(--surface); border-radius:8px;
+    padding:11px 12px; resize:vertical; color:var(--ink);
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <h1>NDA Review Assistant</h1>
-  </header>
 
+<div class="appbar">
+  <div class="appbar-inner">
+    <span class="applogo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4.5" fill="#0f1b2e"/><path fill="#fff" d="M10.97705078125 18.70962890625Q10.97705078125 20.183291015625002 9.9652099609375 20.9628369140625Q8.953369140625 21.7423828125 6.99560546875 21.7423828125Q5.209228515625 21.7423828125 4.194091796875 21.0589453125Q3.178955078125 20.3755078125 2.888916015625 18.987275390625L4.767578125 18.65267578125Q4.958740234375 19.45001953125 5.512451171875 19.8095361328125Q6.066162109375 20.169052734375 7.04833984375 20.169052734375Q9.085205078125 20.169052734375 9.085205078125 18.830654296875Q9.085205078125 18.403505859375002 8.8511962890625 18.125859375Q8.6171875 17.848212890625 8.1920166015625 17.663115234375Q7.766845703125 17.478017578125 6.560546875 17.214609375000002Q5.51904296875 16.951201171875 5.1103515625 16.791020507812497Q4.70166015625 16.63083984375 4.3720703125 16.413706054687502Q4.04248046875 16.196572265625 3.811767578125 15.89044921875Q3.5810546875 15.584326171875 3.4525146484375 15.171416015625Q3.323974609375 14.758505859375001 3.323974609375 14.224570312500001Q3.323974609375 12.864814453125 4.2698974609375 12.1422216796875Q5.2158203125 11.41962890625 7.02197265625 11.41962890625Q8.7490234375 11.41962890625 9.6158447265625 12.0033984375Q10.482666015625 12.58716796875 10.733154296875 13.932685546875L8.847900390625 14.210332031250001Q8.702880859375 13.562490234375 8.2579345703125 13.235009765625Q7.81298828125 12.907529296875 6.982421875 12.907529296875Q5.2158203125 12.907529296875 5.2158203125 14.103544921875Q5.2158203125 14.49509765625 5.4036865234375 14.744267578125001Q5.591552734375 14.9934375 5.960693359375 15.167856445312502Q6.329833984375 15.342275390625002 7.45703125 15.605683593750001Q8.795166015625 15.911806640625 9.3719482421875 16.1716552734375Q9.94873046875 16.43150390625 10.284912109375 16.776782226562503Q10.62109375 17.122060546875 10.799072265625 17.602602539062502Q10.97705078125 18.08314453125 10.97705078125 18.70962890625Z M12.09765625 18.859130859375Q12.09765625 17.898046875000002 12.631591796875 17.1469775390625Q13.16552734375 16.395908203125 14.32568359375 15.812138671875001Q13.837890625 14.744267578125001 13.837890625 13.825898437500001Q13.837890625 12.7153125 14.48388671875 12.113745117187499Q15.1298828125 11.512177734375 16.322998046875 11.512177734375Q17.430419921875 11.512177734375 18.0731201171875 12.081708984375Q18.7158203125 12.651240234375 18.7158203125 13.6265625Q18.7158203125 14.174736328125 18.458740234375 14.616123046875Q18.20166015625 15.057509765625 17.7303466796875 15.43482421875Q17.259033203125 15.812138671875001 16.1318359375 16.381669921875Q16.784423828125 17.62751953125 17.740234375 18.773701171875Q18.42578125 17.648876953125 18.78173828125 16.189453125L20.159423828125 16.687792968750003Q19.711181640625 18.346552734375003 18.88720703125 19.677832031250002Q19.4541015625 20.197529296875 20.060546875 20.197529296875Q20.489013671875 20.197529296875 20.831787109375 20.083623046875V21.52880859375Q20.46923828125 21.6854296875 19.96826171875 21.6854296875Q19.4013671875 21.6854296875 18.8311767578125 21.464736328125Q18.260986328125 21.24404296875 17.79296875 20.824013671875Q16.67236328125 21.7423828125 15.294677734375 21.7423828125Q13.77197265625 21.7423828125 12.934814453125 20.984194335937502Q12.09765625 20.226005859375 12.09765625 18.859130859375ZM17.2392578125 13.64080078125Q17.2392578125 13.235009765625 16.98876953125 12.978720703125Q16.73828125 12.722431640625 16.309814453125 12.722431640625Q15.80224609375 12.722431640625 15.5352783203125 13.028554687500002Q15.268310546875 13.334677734375001 15.268310546875 13.84013671875Q15.268310546875 14.459501953125 15.624267578125 15.214130859375Q16.31640625 14.893769531250001 16.6163330078125 14.673076171875001Q16.916259765625 14.452382812500002 17.0777587890625 14.203212890625Q17.2392578125 13.95404296875 17.2392578125 13.64080078125ZM16.69873046875 19.84869140625Q15.6044921875 18.531650390625 14.90576171875 17.164775390625Q13.77197265625 17.74142578125 13.77197265625 18.830654296875Q13.77197265625 19.535449218750003 14.200439453125 19.962597656250004Q14.62890625 20.389746093750002 15.3671875 20.389746093750002Q15.795654296875 20.389746093750002 16.1417236328125 20.21888671875Q16.48779296875 20.04802734375 16.69873046875 19.84869140625Z M22.15673828125 21.6V11.569130859375H24.101318359375V19.976835937500002H29.084716796875V21.6Z"/><rect x="2.6" y="24.3" width="26.8" height="2.7" fill="#eb2730"/></svg></span>
+    <span class="appname">NDA Review Assistant</span>
+    <span class="appbar-spacer"></span>
+    <span class="appchip"><i class="pulse"></i><span class="chiptext">Runs locally &middot; nothing is uploaded</span></span>
+  </div>
+</div>
+
+<div class="wrap">
   <!-- REVIEW PANEL -->
   <section class="panel active" id="panel-review">
     <div class="top-row">
       <div class="top-col">
         <div class="upload-highlight">
-          <h2 class="section-title"><span class="num">1</span> Upload redlined NDA</h2>
-          <p class="help">Upload the .docx a prospect sent back with tracked changes. Nothing leaves your browser — the file is parsed locally.</p>
-          <div class="dropzone" id="dropzone">
-            <svg class="upload-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3v12"/>
-              <path d="M7 8l5-5 5 5"/>
-              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
-            </svg>
-            <div>Drop a <strong>.docx</strong> or <strong>.pdf</strong> file here, click to browse, or copy a file and paste (Ctrl+V)</div>
-            <input type="file" id="fileInput" accept=".docx,.pdf">
-            <div class="filename" id="filename"></div>
-          </div>
+          <h2 class="panel-head"><span class="num">1</span> Upload redlined NDA</h2>
+          <div class="panel-body">
+            <p class="help">Upload the .docx or .pdf a prospect sent back with tracked changes. Nothing leaves your browser — the file is parsed locally.</p>
+            <div class="dropzone" id="dropzone">
+              <svg class="upload-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"/>
+                <path d="M7 8l5-5 5 5"/>
+                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+              </svg>
+              <div>Drop a <strong>.docx</strong> or <strong>.pdf</strong> file here, click to browse, or copy a file and paste (Ctrl+V)</div>
+              <input type="file" id="fileInput" accept=".docx,.pdf">
+              <div class="filename" id="filename"></div>
+            </div>
 
-          <div class="baseline-picker">
-            <span class="baseline-label">Compare against standard template:</span>
-            <label><input type="radio" name="baselineChoice" value="PE" checked> PE</label>
-            <label><input type="radio" name="baselineChoice" value="SB"> SB</label>
-            <label><input type="radio" name="baselineChoice" value="NONE"> None</label>
-          </div>
+            <div class="baseline-picker">
+              <span class="baseline-label">Compare against standard template:</span>
+              <label><input type="radio" name="baselineChoice" value="PE" checked> PE</label>
+              <label><input type="radio" name="baselineChoice" value="SB"> SB</label>
+              <label><input type="radio" name="baselineChoice" value="NONE"> None</label>
+            </div>
 
-          <div class="btn-row">
-            <button class="btn" id="analyzeBtn" disabled>Analyze redline</button>
-            <button class="btn ghost" id="clearBtn">Clear</button>
-          </div>
+            <div class="btn-row">
+              <button class="btn" id="analyzeBtn" disabled>Analyze redline</button>
+              <button class="btn ghost" id="clearBtn">Clear</button>
+            </div>
 
-          <div id="yearBannerWrap"></div>
-          <div id="projectNameBannerWrap"></div>
-          <div id="methodNote" class="method-note"></div>
+            <div id="yearBannerWrap"></div>
+            <div id="projectNameBannerWrap"></div>
+            <div id="methodNote" class="method-note"></div>
+          </div>
         </div>
       </div>
 
       <div class="top-col">
         <div id="outputWrap" class="output-highlight">
-          <h2 class="section-title"><span class="num">2</span> Comments to send back</h2>
-          <p class="help">Critical items (red) need a response. Language-only changes (amber) are shown for visibility but don't block moving forward.</p>
-          <div class="legend">
-            <span><i class="dot" style="background:var(--flag-bg); border:1.5px solid var(--flag);"></i> Critical — needs response</span>
-            <span><i class="dot" style="background:var(--ok-bg); border:1.5px solid var(--ok);"></i> Meets requirement — no action</span>
-            <span><i class="dot" style="background:var(--review-bg); border:1.5px solid var(--review);"></i> Language change only — review</span>
-          </div>
-          <div class="output-panel">
-            <button class="copy-icon-btn" id="copyBtn" title="Copy critical items to clipboard" aria-label="Copy critical items to clipboard">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2"/>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
-            </button>
-            <div id="finalOutput"></div>
+          <h2 class="panel-head"><span class="num">2</span> Comments to send back</h2>
+          <div class="panel-body">
+            <p class="help">Critical items need a response. Language-only changes are shown for visibility but don't block moving forward.</p>
+            <div class="legend">
+              <span><i class="dot" style="background:var(--red);"></i> Critical — needs response</span>
+              <span><i class="dot" style="background:var(--ok);"></i> Meets requirement — no action</span>
+              <span><i class="dot" style="background:var(--review);"></i> Language change only — review</span>
+            </div>
+            <div class="output-panel">
+              <button class="copy-icon-btn" id="copyBtn" title="Copy critical items to clipboard" aria-label="Copy critical items to clipboard">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+              <div id="finalOutput"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1372,11 +1505,12 @@ function renderCards(){
       <div class="clausehead">
         <strong>Detected clause:</strong>
         <span class="clause-label">${escapeHtml(clauseLabel)}</span>
+        <span class="stamp ${ch._stamp}">${ch._stamp==='flag'?'Critical':(ch._stamp==='ok'?'OK':'Review')}</span>
         ${ch._detectedVia && ch._detectedVia.startsWith('content') ? `<span class="method-note">⚡ matched by content — ${escapeHtml(ch._detectedVia)}</span>` : ''}
       </div>
       <div class="diff">${diffHtml(ch)}</div>
       ${commentsHtml(ch)}
-      <div class="comment-out"><b>Draft comment</b><span class="stamp ${ch._stamp}">${ch._stamp==='flag'?'Critical':(ch._stamp==='ok'?'OK':'Review')}</span> ${escapeHtml(ch._comment)}</div>
+      <div class="comment-out"><b>Draft comment</b>${escapeHtml(ch._comment)}</div>
     `;
     resultsEl.appendChild(card);
   });
