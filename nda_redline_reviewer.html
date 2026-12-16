@@ -134,6 +134,15 @@
   .baseline-label{font-weight:600; color:var(--ink);}
   .baseline-picker label{display:inline-flex; align-items:center; gap:6px; cursor:pointer;}
   .baseline-picker input[type=radio]{accent-color:var(--navy);}
+  .baseline-picker label.auto-set{font-weight:600; color:var(--ink);}
+  .baseline-hint{
+    display:none; margin-top:10px; font-size:12.5px; line-height:1.55;
+    border-radius:8px; padding:9px 12px; border:1px solid; border-left-width:3px;
+  }
+  .baseline-hint.show{display:block;}
+  .baseline-hint.auto{background:var(--ok-bg); border-color:var(--ok-line); border-left-color:var(--ok); color:#14532D;}
+  .baseline-hint.ask{background:var(--review-bg); border-color:var(--review-line); border-left-color:var(--review); color:#7C4A02;}
+  .baseline-hint b{font-weight:600;}
 
   /* ---------- Banners ---------- */
   .yearbanner{
@@ -302,6 +311,7 @@
               <label><input type="radio" name="baselineChoice" value="SB"> SB</label>
               <label><input type="radio" name="baselineChoice" value="NONE"> None</label>
             </div>
+            <div class="baseline-hint" id="baselineHint"></div>
 
             <div class="btn-row">
               <button class="btn" id="analyzeBtn" disabled>Analyze redline</button>
