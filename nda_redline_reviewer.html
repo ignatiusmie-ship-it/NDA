@@ -448,11 +448,64 @@ function resetResults(){
   clauseFilter = 'flag';
 }
 
+// ---------- Baseline template auto-selection from the file name ----------
+// Reads the file name as separate words so that "Project_Affinity_PE_NDA.docx"
+// and "260831 Project Horizon SB NDA.docx" both resolve, while an incidental
+// "pe"/"sb" buried inside a longer word (Pepsi, Sberbank) is ignored.
+function detectBaselineFromName(fileName){
+  const stem = String(fileName || '').replace(/\.[A-Za-z0-9]+$/, '');
+  const words = stem.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const hasPE = words.includes('pe');
+  const hasSB = words.includes('sb');
+  if(hasPE && hasSB) return { choice:null, reason:'both' };
+  if(hasPE) return { choice:'PE', reason:'matched' };
+  if(hasSB) return { choice:'SB', reason:'matched' };
+  return { choice:null, reason:'none' };
+}
+
+function setBaselineChoice(value){
+  const el = document.querySelector(`input[name="baselineChoice"][value="${value}"]`);
+  if(el) el.checked = true;
+}
+
+function showBaselineHint(kind, html){
+  const el = document.getElementById('baselineHint');
+  el.className = 'baseline-hint show ' + kind;
+  el.innerHTML = html;
+}
+function hideBaselineHint(){
+  const el = document.getElementById('baselineHint');
+  el.className = 'baseline-hint';
+  el.innerHTML = '';
+}
+
+function applyBaselineFromFileName(fileName){
+  const { choice, reason } = detectBaselineFromName(fileName);
+  if(choice){
+    setBaselineChoice(choice);
+    showBaselineHint('auto', `Template set to <b>${choice}</b> from the file name. Change it above if that's not right.`);
+    return;
+  }
+  // Nothing conclusive — fall back to None and ask rather than guessing,
+  // because comparing against the wrong template produces false "new section" hits.
+  setBaselineChoice('NONE');
+  showBaselineHint('ask', reason === 'both'
+    ? `This file name mentions <b>both PE and SB</b> — please pick which standard template to compare against above. Left on <b>None</b>, the new-section check is skipped.`
+    : `Couldn't tell from the file name whether this is a <b>PE</b> or <b>SB</b> NDA — please pick one above. Left on <b>None</b>, the new-section check is skipped.`);
+}
+
+// If the reviewer overrides the radio by hand, stop showing the auto/ask note.
+document.querySelectorAll('input[name="baselineChoice"]').forEach(r=>{
+  r.addEventListener('change', hideBaselineHint);
+});
+
 function clearAll(){
   currentFile = null;
   document.getElementById('filename').textContent = '';
   document.getElementById('analyzeBtn').disabled = true;
   fileInput.value = '';
+  setBaselineChoice('PE');
+  hideBaselineHint();
   resetResults();
 }
 document.getElementById('clearBtn').addEventListener('click', clearAll);
@@ -464,6 +517,7 @@ function setFile(f){
   currentFile = f;
   document.getElementById('filename').textContent = '📄 ' + f.name;
   document.getElementById('analyzeBtn').disabled = false;
+  applyBaselineFromFileName(f.name);
 }
 
 // ---------- Numbering.xml parsing (Word auto-numbered clauses) ----------
