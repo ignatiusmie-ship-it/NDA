@@ -372,6 +372,7 @@ const DEFAULT_PLAYBOOK = [
   { id:"8f", label:"Governing Law / Jurisdiction", type:"jurisdiction", minMonths:"",
     primary:"The jurisdiction we can accept is either US or England & Wales. If either is not possible on your end, have to check with the client on this and come back.", noteA:"", noteB:"",
     allowed:"United States, U.S., USA, England and Wales, England & Wales, England, Wales, Alabama, Alaska, Arizona, Arkansas, California, Colorado, Connecticut, Delaware, Florida, Georgia, Hawaii, Idaho, Illinois, Indiana, Iowa, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Montana, Nebraska, Nevada, New Hampshire, New Jersey, New Mexico, New York, North Carolina, North Dakota, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, South Dakota, Tennessee, Texas, Utah, Vermont, Virginia, Washington, West Virginia, Wisconsin, Wyoming, District of Columbia",
+    noteC:"We are content for the governing law to remain as drafted, but please reinstate the submission to jurisdiction, venue and service of process provisions that have been removed. We would not want a dispute under this Agreement to require a separate jurisdictional determination.",
     keywords:"governed by, governing law" },
   { id:"name", label:"Legal / Target Name Disclosure", type:"name_disclosure", minMonths:"",
     primary:"Post execution, the legal name of the company is to be added into the NDA.",
@@ -388,7 +389,73 @@ const DEFAULT_PLAYBOOK = [
     primary:"Note: Send the company name only post execution.",
     noteA:"", noteB:"", allowed:"", keywords:"date of disclosure of the name, elects not to receive proprietary information" },
   { id:"agreement-termination", label:"Agreement Termination Period", type:"duration_only", minMonths:18,
-    primary:"", noteA:"", noteB:"", allowed:"", keywords:"shall terminate" }
+    primary:"", noteA:"", noteB:"", allowed:"", keywords:"shall terminate" },
+
+  // ---- Recurring buyer asks, added so a familiar sponsor edit returns a real
+  // verdict ("ask for deletion" / "no action needed") instead of the generic
+  // "new section - check with your legal team". That generic message remains the
+  // fallback, and is now reserved for language genuinely not seen before.
+  // These sit AFTER the core rules above so that on a keyword tie the original
+  // rule still wins.
+  { id:"fee-shifting", label:"Prevailing Party / Costs & Fees", type:"flag", minMonths:"",
+    primary:"This costs provision is not in our standard form. As the substantive obligations under this Agreement run principally in one direction, a mutual costs provision operates asymmetrically in practice. We would ask that it be deleted.",
+    noteA:"", noteB:"", allowed:"", keywords:"prevailing party, attorney's fees+recover, attorneys' fees+recover" },
+
+  { id:"threatened-breach", label:"Equitable Relief \u2014 Threatened Breach", type:"flag_on_delete", minMonths:"",
+    primary:"Please reinstate \"or threatened breach\". Injunctive relief is of limited value if it is only available after a disclosure has already occurred.",
+    noteA:"", noteB:"", allowed:"", keywords:"threatened breach" },
+
+  { id:"damages-limitation", label:"Exclusion of Damages", type:"flag", minMonths:"",
+    primary:"We do not accept an exclusion of consequential, indirect, special or punitive damages for breach of confidentiality. Injunctive relief does not compensate for lost deal value or competitive harm already suffered. Please remove this limitation.",
+    noteA:"", noteB:"", allowed:"", keywords:"consequential damages, punitive damages, special damages, indirect damages" },
+
+  { id:"liability-cap", label:"Cap on Liability", type:"flag", minMonths:"",
+    primary:"A monetary cap on liability is not acceptable in a confidentiality agreement, as the harm caused by a breach is not readily quantifiable in advance. Please remove.",
+    noteA:"", noteB:"", allowed:"", keywords:"aggregate liability, liability shall not exceed, maximum liability, total liability" },
+
+  { id:"residuals", label:"Residuals", type:"flag", minMonths:"",
+    primary:"A residuals provision is acceptable only if it is expressly limited to unaided memory retention of general industry knowledge and expressly excludes information known to be Proprietary Information. Please confirm the clause is so limited, or remove it. Please also check with your legal team.",
+    noteA:"", noteB:"", allowed:"", keywords:"residuals, residual information, residual knowledge" },
+
+  { id:"use-broadening", label:"Permitted Use Broadened", type:"flag", minMonths:"",
+    primary:"Use of the Proprietary Information must remain limited solely to evaluating this Transaction. Please remove the broader use language.",
+    noteA:"", noteB:"", allowed:"", keywords:"other business purposes, any lawful purpose, for any purpose other than" },
+
+  { id:"assignment", label:"Assignment", type:"flag_on_delete", minMonths:"",
+    primary:"Please reinstate the restriction on assignment. Without the Company's prior written consent, Proprietary Information could reach an unrelated third party by assignment of this Agreement.",
+    noteA:"", noteB:"", allowed:"", keywords:"may not be assigned, not be assignable, assigned by either party" },
+
+  { id:"third-party-beneficiary", label:"Third-Party Beneficiary Rights", type:"flag_on_delete", minMonths:"",
+    primary:"Please reinstate the Company's third-party beneficiary rights. These are what give the Company standing to enforce this Agreement directly, rather than only through the Advisor.",
+    noteA:"", noteB:"", allowed:"", keywords:"third-party beneficiary, third party beneficiary" },
+
+  { id:"return-destroy", label:"Return or Destruction", type:"ok_known", minMonths:"",
+    primary:"Return or destruction at the Recipient's option, with standard archival and backup retention carve-outs, is market standard \u2014 no action needed.",
+    noteA:"", noteB:"", allowed:"", keywords:"at recipient's sole option, return to company or destroy, either return or destroy" },
+
+  { id:"compelled-disclosure", label:"Compelled Disclosure \u2014 Notice Weakened", type:"flag", minMonths:"",
+    primary:"Please restore an unqualified obligation to give the Company prior notice of any compelled disclosure, so that the Company has the opportunity to seek a protective order.",
+    noteA:"", noteB:"", allowed:"", keywords:"if practicable+notice, where practicable+notice" },
+
+  { id:"exclusions-widened", label:"Proprietary Information \u2014 Exclusions Widened", type:"flag", minMonths:"",
+    primary:"The exclusions from the definition of Proprietary Information have been widened. Wording such as \"generally known within the industry\" is materially broader than the public domain, and an exclusion for information that \"could be\" independently developed would cover almost anything. Please reinstate the standard exclusions, and check with your legal team.",
+    noteA:"", noteB:"", allowed:"", keywords:"generally known within the industr, could be or is independently developed, could be independently developed" },
+
+  { id:"public-domain-carveout", label:"Public Domain Exclusion Widened", type:"flag_on_delete", minMonths:"",
+    primary:"Please reinstate \"through no fault of Recipient\" in the public-domain exclusion. Without it, information reaching the public domain through the Recipient's own breach would fall outside the definition of Proprietary Information.",
+    noteA:"", noteB:"", allowed:"", keywords:"through no fault of recipient, no fault of the recipient" },
+
+  { id:"independent-development", label:"Independent Development Exclusion Widened", type:"flag_on_delete", minMonths:"",
+    primary:"Please reinstate the requirement that independently developed information be developed without use of the Proprietary Information.",
+    noteA:"", noteB:"", allowed:"", keywords:"without use of the propriety information, without use of the proprietary information" },
+
+  { id:"standstill", label:"Standstill", type:"flag", minMonths:"",
+    primary:"A standstill provision is outside the intended scope of this Agreement and is a commercial decision for the client. Please check with your legal team and the deal team before accepting.",
+    noteA:"", noteB:"", allowed:"", keywords:"standstill" },
+
+  { id:"exclusivity-demand", label:"Exclusivity Requested by Recipient", type:"flag", minMonths:"",
+    primary:"A grant of exclusivity does not belong in the NDA and is a commercial decision for the client. Please check with your legal team and the deal team before accepting.",
+    noteA:"", noteB:"", allowed:"", keywords:"exclusive negotiating period, grant recipient exclusivity, exclusive dealing period" }
 ];
 
 let playbook = [];
@@ -1722,6 +1789,21 @@ function buildComment(ch){
     case 'flag':
       return {stamp:'flag', text: rule.primary || 'Flagged for review.'};
 
+    // Language we have seen before and decided is acceptable. This is what lets
+    // the tool say "no action needed" about a recognised clause, instead of
+    // falling through to a generic "please review".
+    case 'ok_known':
+      return {stamp:'ok', text: rule.primary || 'Standard language \u2014 no action needed.'};
+
+    // Fires only when the protective words were in the original and are gone
+    // from the accepted text. If they are still there we deliberately return
+    // 'review' rather than 'ok', so that some other edit in the same paragraph
+    // is never silently cleared by this rule winning a keyword tie.
+    case 'flag_on_delete': {
+      if(ch.wholeDeleted || substanceRemoved(ch, rule)) return {stamp:'flag', text: rule.primary};
+      return {stamp:'review', text:'Language change in a clause we track, but the protective wording is still present \u2014 please review.'};
+    }
+
     case 'reinstate':
       return {stamp:'flag', text: rule.primary || 'Kindly reinstate.'};
 
@@ -1739,6 +1821,12 @@ function buildComment(ch){
     }
 
     case 'trade_secret': {
+      // The survival clock and the trade-secret tail are two separate asks.
+      // Removing the tail is accepted under our playbook, but that must not
+      // swallow a cut to the survival period in the same sentence.
+      if(d.requestedMonths!=null && min!=null && d.requestedMonths < min){
+        return {stamp:'flag', text: durationMsg};
+      }
       if(d.tradeSecretRemoved || substanceRemoved(ch, rule)) return {stamp:'ok', text:'Trade secrets language removed — accepted, no action needed.'};
       if(d.requestedMonths!=null){
         if(min!=null && d.requestedMonths < min) return {stamp:'flag', text:durationMsg};
@@ -1757,7 +1845,7 @@ function buildComment(ch){
       }
       if(ch.wholeDeleted || substanceRemoved(ch, rule)) return {stamp:'flag', text: rule.primary};
       if(d.requestedMonths!=null){
-        if(min!=null && d.requestedMonths < min) return {stamp:'flag', text:durationMsg};
+        if(min!=null && d.requestedMonths < min) return {stamp:'flag', text: rule.primary || durationMsg};
         return {stamp:'ok', text:`${formatMonths(d.requestedMonths)} meets our required minimum — no action needed.`};
       }
       return {stamp:'review', text:'Language change only — please review.'};
@@ -1770,6 +1858,11 @@ function buildComment(ch){
       let custSupFlag = false;
       if(d.custSupRemoved && rule.noteA){ parts.push(rule.noteA); anyFlag = true; labelOverride = '5a'; custSupFlag = true; }
       if(d.employeeNarrowed && rule.noteB){ parts.push(rule.noteB); anyFlag = true; labelOverride = null; }
+      // Deleting "or hire" leaves the Recipient free to hire a Company employee
+      // it learned of through the process, so long as it did not technically
+      // solicit them — the substantive half of this clause.
+      const hireRemoved = /\bor hire\b/i.test(ch.original||'') && !/\bor hire\b/i.test(ch.accepted||'');
+      if(hireRemoved){ parts.push('Please restore "or hire", so the restriction covers hiring as well as solicitation.'); anyFlag = true; labelOverride = null; }
       if(d.requestedMonths!=null && min!=null && d.requestedMonths < min){ parts.push(durationMsg); anyFlag = true; labelOverride = null; }
       if(parts.length > 0) return {stamp:'flag', text: parts.join(' '), labelOverride: parts.length===1 ? labelOverride : null, custSupFlag};
       if(d.requestedMonths!=null) return {stamp:'ok', text:`${formatMonths(d.requestedMonths)} meets our required minimum — no action needed.`};
@@ -1777,15 +1870,28 @@ function buildComment(ch){
     }
 
     case 'jurisdiction': {
-      if(d.jurisdictionOk === true) return {stamp:'ok', text:'Jurisdiction acceptable — no action needed.'};
+      // Governing law and forum are separate. A redline can leave an acceptable
+      // governing law in place while deleting the consent to jurisdiction,
+      // venue and service of process — which leaves us with a law but nowhere
+      // agreed to apply it.
+      const FORUM = /submits? to the jurisdiction|irrevocably and unconditionally|laying of venue|service of process/i;
+      const forumDeleted = FORUM.test(ch.original||'') && !FORUM.test(ch.accepted||'');
+      if(d.jurisdictionOk === true){
+        if(forumDeleted && rule.noteC) return {stamp:'flag', text: rule.noteC};
+        return {stamp:'ok', text:'Jurisdiction acceptable — no action needed.'};
+      }
       if(d.jurisdictionOk === false) return {stamp:'flag', text: rule.primary || 'Jurisdiction not acceptable.'};
+      if(forumDeleted && rule.noteC) return {stamp:'flag', text: rule.noteC};
       return {stamp:'review', text:'Could not determine jurisdiction from this edit — please review.'};
     }
 
     case 'name_disclosure': {
       const commentText = (ch.comments||[]).map(c=>c.text).join(' ');
       const text = normalizeWhitespaceForMatching((ch.accepted||'') + ' ' + (ch.original||'') + ' ' + commentText).toLowerCase();
-      const asksInsertName = /insert(?:ing)?\s+(?:the\s+)?(?:company|legal)\s+name/.test(text);
+      // Must also catch the possessive forms a buyer actually writes, e.g.
+      // "[Please insert Company's legal name prior to execution]" — without
+      // this the clause falls through to the generic post-execution answer.
+      const asksInsertName = /insert(?:ing)?\s+(?:the\s+)?(?:company(?:'s|\u2019s)?\s+)?(?:legal\s+)?name/.test(text);
       const priorToExecution = /(prior to|before|upon)[^.]{0,25}execution/.test(text);
       if(asksInsertName && priorToExecution){
         return {stamp:'flag', text: rule.noteB || 'We can comply with inserting the company name before execution, subject to a confidentiality acknowledgment.', insertNameFlag: true};
